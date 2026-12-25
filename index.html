@@ -6,7 +6,7 @@
 <title>LOVE TO DO</title>
 <meta name="claude:search" content="A phone-sized web version of the LOVE TO DO game made in Unity. You write down a goal, it is split into small tasks, and checking each one off raises a character's affection. Pastel anime-style screens with alien characters, a heart affection bar and a clipboard to-do list; a dating-sim style productivity game.">
 <style>
-:root{color-scheme:dark}
+:root{color-scheme:light}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:#1b1a1a;overflow:hidden;font:16px/1.5 system-ui,"Noto Sans TC",sans-serif;color:#f4ece8}
 #box{position:fixed;inset:0;display:grid;place-items:center}
@@ -19,6 +19,9 @@ html,body{height:100%;background:#1b1a1a;overflow:hidden;font:16px/1.5 system-ui
 #fill{height:100%;width:0;background:#ee8fc0;transition:width .2s}
 #msg{font-size:14px;color:#b9aeb2;min-height:1.5em}
 #err{color:#ffb3c9;font-size:15px;max-width:420px;margin-top:12px}
+/* 手機打字時 Unity 跳出的輸入框和 OK 按鈕 */
+body>div textarea,body>div input{color:#3a3436;background:#fff}
+body>div button{color:#ee8fc0;font-weight:700;font-size:18px}
 </style>
 </head>
 <body>
@@ -40,9 +43,9 @@ html,body{height:100%;background:#1b1a1a;overflow:hidden;font:16px/1.5 system-ui
   const load = document.getElementById('load');
 
   const config = {
-    dataUrl: 'Build/Web.data.unityweb',
-    frameworkUrl: 'Build/Web.framework.js.unityweb',
-    codeUrl: 'Build/Web.wasm.unityweb',
+    dataUrl: 'Build/Web.data.unityweb?v=20261225',
+    frameworkUrl: 'Build/Web.framework.js.unityweb?v=20261225',
+    codeUrl: 'Build/Web.wasm.unityweb?v=20261225',
     streamingAssetsUrl: 'StreamingAssets',
     companyName: 'DefaultCompany',
     productName: 'LOVE TO DO',
@@ -58,7 +61,7 @@ html,body{height:100%;background:#1b1a1a;overflow:hidden;font:16px/1.5 system-ui
   };
 
   const s = document.createElement('script');
-  s.src = 'Build/Web.loader.js';
+  s.src = 'Build/Web.loader.js?v=20261225';
   s.onerror = () => fail('找不到遊戲檔案');
   s.onload = () => {
     createUnityInstance(canvas, config, (p) => {
